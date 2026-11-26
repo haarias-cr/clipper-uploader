@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clipper uploader</title>
+<style>
+  :root { --bg:#f7f7f5; --fg:#1d1d1b; --muted:#5c5c58; --line:#dddcd6; --accent:#b4231f; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#161615; --fg:#ecebe6; --muted:#a3a29c; --line:#2f2f2c; --accent:#ff6b5f; } }
+  body { margin:0; background:var(--bg); color:var(--fg); font:17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width:680px; margin:0 auto; padding:56px 16px 72px; }
+  h1 { font-size:30px; margin:0 0 8px; }
+  h2 { font-size:19px; margin:32px 0 6px; }
+  p, li { color:var(--fg); }
+  .lead { color:var(--muted); margin-top:0; }
+  a { color:var(--accent); }
+  footer { margin-top:48px; padding-top:16px; border-top:1px solid var(--line); color:var(--muted); font-size:14px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Clipper uploader</h1>
+  <p class="lead">A private tool for publishing videos to one creator's own YouTube channel.</p>
+
+  <h2>What it does</h2>
+  <p>Clipper uploader is a personal automation script. The owner of the Harvi Arias YouTube channel uses it to upload videos they made themselves to their own channel through the official YouTube Data API. It also sets the title, description, tags, thumbnail and scheduled publish time.</p>
+
+  <h2>Who uses it</h2>
+  <p>Only the channel owner. It is not offered to the public, there is no sign-up, and it does not access anyone else's account.</p>
+
+  <h2>Google permissions it asks for</h2>
+  <ul>
+    <li><strong>youtube.upload</strong>: to upload videos and thumbnails to the owner's channel.</li>
+    <li><strong>youtube.readonly</strong>: to confirm which channel is connected.</li>
+  </ul>
+
+  <p>Read the <a href="privacy.html">privacy policy</a> and the <a href="terms.html">terms of service</a>.</p>
+
+  <footer>This tool uses YouTube API Services. <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a> · <a href="https://policies.google.com/privacy">Google Privacy Policy</a></footer>
+</main>
+</body>
+</html>
