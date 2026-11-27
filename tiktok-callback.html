@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>TikTok sign-in</title>
+<style>
+  :root { --bg:#f7f7f5; --fg:#1d1d1b; --muted:#5c5c58; --line:#dddcd6; --accent:#b4231f; --box:#ffffff; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#161615; --fg:#ecebe6; --muted:#a3a29c; --line:#2f2f2c; --accent:#ff6b5f; --box:#1f1f1d; } }
+  body { margin:0; background:var(--bg); color:var(--fg); font:17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width:680px; margin:0 auto; padding:56px 16px 72px; }
+  h1 { font-size:28px; margin:0 0 8px; }
+  .lead { color:var(--muted); margin-top:0; }
+  textarea { width:100%; box-sizing:border-box; min-height:96px; font:14px/1.4 ui-monospace, Consolas, monospace; padding:12px; border:1px solid var(--line); border-radius:8px; background:var(--box); color:var(--fg); word-break:break-all; }
+  button { margin-top:12px; font:inherit; padding:8px 18px; border-radius:8px; border:1px solid var(--accent); background:var(--accent); color:#fff; cursor:pointer; }
+  .err { color:var(--accent); }
+  a { color:var(--accent); }
+  footer { margin-top:48px; padding-top:16px; border-top:1px solid var(--line); color:var(--muted); font-size:14px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>TikTok sign-in</h1>
+  <p class="lead">Clipper uploader · authorization result</p>
+  <div id="out"><p>Reading the authorization result…</p></div>
+  <footer><a href="index.html">Clipper uploader</a> · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a></footer>
+</main>
+<script>
+  // Shows the one-time authorization code so the owner can paste it into their own tool.
+  // Nothing is stored or sent anywhere by this page.
+  (function () {
+    var p = new URLSearchParams(location.search);
+    var out = document.getElementById("out");
+    var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }); };
+    if (p.get("error")) {
+      out.innerHTML = '<p class="err">TikTok did not authorize the app: ' + esc(p.get("error")) +
+        (p.get("error_description") ? " (" + esc(p.get("error_description")) + ")" : "") + '</p>';
+      return;
+    }
+    var code = p.get("code");
+    if (!code) { out.innerHTML = "<p>No authorization code in this address. Start the sign-in from the tool again.</p>"; return; }
+    out.innerHTML = "<p>Copy this full address and paste it into the tool that asked for it. The code works once and expires in a few minutes.</p>" +
+      '<textarea id="c" readonly>' + esc(location.href) + '</textarea><br><button id="b" type="button">Copy</button>';
+    var b = document.getElementById("b"), c = document.getElementById("c");
+    b.onclick = function () {
+      c.select();
+      (navigator.clipboard ? navigator.clipboard.writeText(c.value) : Promise.reject()).then(
+        function () { b.textContent = "Copied"; },
+        function () { document.execCommand("copy"); b.textContent = "Copied"; });
+    };
+  })();
+</script>
+</body>
+</html>

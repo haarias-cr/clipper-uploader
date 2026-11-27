@@ -20,13 +20,13 @@
 <body>
 <main>
   <h1>Clipper uploader</h1>
-  <p class="lead">A private tool for publishing videos to one creator's own YouTube channel.</p>
+  <p class="lead">A private tool for publishing videos to one creator's own YouTube channel and TikTok account.</p>
 
   <h2>What it does</h2>
-  <p>Clipper uploader is a personal automation script. The owner of the Harvi Arias YouTube channel uses it to upload videos they made themselves to their own channel through the official YouTube Data API. It also sets the title, description, tags, thumbnail and scheduled publish time.</p>
+  <p>Clipper uploader is a personal automation script. The owner uses it to upload their own videos to their own YouTube channel (Harvi Arias) through the official YouTube Data API, and to send their own videos to their own TikTok account through TikTok's official Content Posting API. On YouTube it also sets the title, description, tags, thumbnail and scheduled publish time. On TikTok it sends the video to the creator's TikTok inbox, where the creator reviews and posts it in the TikTok app.</p>
 
   <h2>Who uses it</h2>
-  <p>Only the channel owner. It is not offered to the public, there is no sign-up, and it does not access anyone else's account.</p>
+  <p>Only the account owner. It is not offered to the public, there is no sign-up, and it does not access anyone else's account.</p>
 
   <h2>Google permissions it asks for</h2>
   <ul>
@@ -34,9 +34,15 @@
     <li><strong>youtube.readonly</strong>: to confirm which channel is connected.</li>
   </ul>
 
+  <h2>TikTok permissions it asks for</h2>
+  <ul>
+    <li><strong>user.info.basic</strong>: to confirm which TikTok account is connected.</li>
+    <li><strong>video.upload</strong>: to send the owner's videos to their TikTok inbox as drafts.</li>
+  </ul>
+
   <p>Read the <a href="privacy.html">privacy policy</a> and the <a href="terms.html">terms of service</a>.</p>
 
-  <footer>This tool uses YouTube API Services. <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a> · <a href="https://policies.google.com/privacy">Google Privacy Policy</a></footer>
+  <footer>This tool uses YouTube API Services and TikTok for Developers APIs. <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a> · <a href="https://policies.google.com/privacy">Google Privacy Policy</a> · <a href="https://www.tiktok.com/legal/page/global/terms-of-service/en">TikTok Terms of Service</a></footer>
 </main>
 </body>
 </html>
